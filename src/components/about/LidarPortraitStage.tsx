@@ -8,8 +8,8 @@ const LidarPortraitScanner = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="pit-panel flex h-[370px] items-center justify-center font-mono text-xs tracking-widest text-lidar">
-        INITIALIZING VOLUMETRIC LIDAR...
+      <div className="flex h-[380px] items-center justify-center rounded-[24px] bg-obsidian-950 font-mono text-xs uppercase tracking-widest text-volt">
+        Loading 3D Biometric Twin...
       </div>
     ),
   }

@@ -2,6 +2,8 @@ import { create } from 'zustand';
 
 export type Locale = 'es' | 'en' | 'fr';
 
+export type TrackMode = 'on-track' | 'off-track';
+
 export type SectorId =
   | 'hero'
   | 'about'
@@ -16,6 +18,7 @@ export type TrackSessionId = 'jarama' | 'silverstone' | 'ivalo' | 'monaco';
 
 interface PitWallState {
   locale: Locale;
+  trackMode: TrackMode;
   bootComplete: boolean;
   audioEnabled: boolean;
   activeSector: SectorId;
@@ -26,6 +29,7 @@ interface PitWallState {
   fps: number;
 
   setLocale: (locale: Locale) => void;
+  setTrackMode: (mode: TrackMode) => void;
   setBootComplete: (ready: boolean) => void;
   toggleAudio: () => void;
   setActiveSector: (sector: SectorId) => void;
@@ -40,6 +44,7 @@ interface PitWallState {
 
 export const usePitWallStore = create<PitWallState>((set) => ({
   locale: 'es',
+  trackMode: 'on-track',
   bootComplete: false,
   audioEnabled: false,
   activeSector: 'hero',
@@ -60,6 +65,8 @@ export const usePitWallStore = create<PitWallState>((set) => ({
     }
     set({ locale });
   },
+
+  setTrackMode: (trackMode) => set({ trackMode }),
 
   setBootComplete: (bootComplete) => set({ bootComplete }),
 

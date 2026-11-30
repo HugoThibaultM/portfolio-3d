@@ -9,60 +9,54 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        carbon: {
-          950: '#050608',
-          900: '#0A0D12',
-          850: '#0F141C',
-          800: '#161D29',
-          700: '#222C3D',
+        obsidian: {
+          DEFAULT: '#111112',
+          950: '#0B0B0C',
+          900: '#111112',
+          800: '#19191B',
+          700: '#242428',
+        },
+        volt: {
+          DEFAULT: '#D2FF00',
+          300: '#E2FF52',
+          400: '#D9FF26',
+          500: '#D2FF00',
+          600: '#B2D900',
+        },
+        bone: {
+          DEFAULT: '#F3F3EE',
+          100: '#FAFAF7',
+          200: '#F3F3EE',
+          300: '#E4E4DC',
+        },
+        smoke: {
+          300: '#C7C7CC',
+          400: '#9A9AA1',
+          500: '#6E6E75',
         },
         papaya: {
           DEFAULT: '#FF5500',
-          400: '#FF7733',
-          500: '#FF5500',
-          600: '#CC4400',
-        },
-        lidar: {
-          DEFAULT: '#00F0FF',
-          400: '#4DF5FF',
-          500: '#00F0FF',
-          600: '#00B8C4',
-        },
-        telemetry: {
-          green: '#00FF88',
-          amber: '#FFB800',
-          crimson: '#FF2A55',
-        },
-        titanium: {
-          100: '#F4F6FA',
-          200: '#DCE2EC',
-          300: '#B8C2D1',
-          400: '#8A96A8',
-          500: '#647084',
         },
       },
       fontFamily: {
         display: ['var(--font-display)', 'sans-serif'],
+        serif: ['var(--font-serif)', 'serif'],
         sans: ['var(--font-sans)', 'sans-serif'],
         mono: ['var(--font-mono)', 'monospace'],
       },
-      backgroundImage: {
-        'pit-radial':
-          'radial-gradient(circle at 50% 0%, rgba(255, 85, 0, 0.11) 0%, rgba(0, 240, 255, 0.04) 38%, rgba(5, 6, 8, 0) 72%)',
-      },
       keyframes: {
-        'scan-line': {
-          '0%': { transform: 'translateY(-100%)' },
-          '100%': { transform: 'translateY(1000%)' },
+        marquee: {
+          '0%': { transform: 'translate3d(0%, 0, 0)' },
+          '100%': { transform: 'translate3d(-50%, 0, 0)' },
         },
-        'pulse-fast': {
-          '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0.35' },
+        'topo-drift': {
+          '0%, 100%': { transform: 'translate3d(0, 0, 0) scale(1)' },
+          '50%': { transform: 'translate3d(-1.5%, 1.2%, 0) scale(1.03)' },
         },
       },
       animation: {
-        'scan-line': 'scan-line 6s linear infinite',
-        'pulse-fast': 'pulse-fast 1.4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        marquee: 'marquee 24s linear infinite',
+        'topo-drift': 'topo-drift 18s ease-in-out infinite',
       },
     },
   },
