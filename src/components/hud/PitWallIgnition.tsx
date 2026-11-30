@@ -2,14 +2,18 @@
 
 import { useEffect, useState } from 'react';
 import { usePitWallStore } from '@/store/usePitWallStore';
-import { HugoSignature, TopographicLines } from '@/components/ui/TopographicLines';
+import { HTMonogram } from '@/components/ui/TopographicLines';
 
+/**
+ * Exact replica of landonorris.com full-screen #D2FF00 Lime Preloader:
+ * Centered pulsing slanted emblem + bottom-center condensed "LOAD THIBAULT" + elliptical curtain wipe.
+ */
 export function PitWallIgnition() {
   const bootComplete = usePitWallStore((s) => s.bootComplete);
   const setBootComplete = usePitWallStore((s) => s.setBootComplete);
 
   const [progress, setProgress] = useState(0);
-  const [lifting, setLifting] = useState(false);
+  const [wiping, setWiping] = useState(false);
 
   useEffect(() => {
     if (bootComplete) return;
@@ -21,7 +25,7 @@ export function PitWallIgnition() {
       return;
     }
 
-    const durationMs = 1150;
+    const durationMs = 1100;
     const start = performance.now();
     let rafId = 0;
 
@@ -33,8 +37,8 @@ export function PitWallIgnition() {
       if (t < 1) {
         rafId = requestAnimationFrame(tick);
       } else {
-        setLifting(true);
-        window.setTimeout(() => setBootComplete(true), 620);
+        setWiping(true);
+        window.setTimeout(() => setBootComplete(true), 680);
       }
     };
 
@@ -46,29 +50,29 @@ export function PitWallIgnition() {
 
   return (
     <div
-      className={`fixed inset-0 z-[130] flex flex-col justify-between overflow-hidden bg-volt px-6 py-8 text-obsidian transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] sm:px-12 ${
-        lifting ? '-translate-y-full' : 'translate-y-0'
-      }`}
+      className="fixed inset-0 z-[140] flex flex-col items-center justify-between bg-lime px-6 py-8 text-ink transition-all duration-700 ease-lando"
+      style={{
+        clipPath: wiping
+          ? 'ellipse(120% 0% at 50% 0%)'
+          : 'ellipse(140% 140% at 50% 50%)',
+      }}
       role="status"
       aria-live="polite"
     >
-      <TopographicLines variant="dark-on-volt" />
+      <div className="h-6" />
 
-      <div className="relative z-10 flex items-center justify-between font-mono text-xs font-medium uppercase tracking-[0.2em]">
-        <span>HUGO THIBAULT</span>
-        <span>MADRID · MOTORSPORT & DATA</span>
+      {/* Center Pulsing Slanted HT Mark */}
+      <div className="animate-pulse">
+        <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-ink text-lime">
+          <HTMonogram className="h-8 w-8" />
+        </div>
       </div>
 
-      <div className="relative z-10 my-auto flex flex-col items-center justify-center">
-        <HugoSignature className="h-20 w-auto text-obsidian sm:h-28" />
-      </div>
-
-      <div className="relative z-10 flex items-end justify-between">
-        <span className="font-serif text-2xl italic sm:text-3xl">
-          On track &amp; off track
-        </span>
-        <span className="font-display text-7xl font-bold leading-none tracking-tighter tabular-telemetry sm:text-9xl">
-          {String(progress).padStart(2, '0')}%
+      {/* Bottom-Center Condensed "LOAD THIBAULT" */}
+      <div className="flex flex-col items-center gap-1 font-display text-xs font-extrabold uppercase tracking-[0.18em] text-ink">
+        <span>LOAD THIBAULT</span>
+        <span className="font-mono text-[10px] opacity-65 tabular-telemetry">
+          {String(progress).padStart(3, '0')}%
         </span>
       </div>
     </div>

@@ -1,22 +1,22 @@
 import type { Metadata } from 'next';
 import {
-  Oswald,
-  Instrument_Serif,
+  Archivo,
+  Playfair_Display,
   Plus_Jakarta_Sans,
   JetBrains_Mono,
 } from 'next/font/google';
 import './globals.css';
 
-const oswald = Oswald({
+const archivo = Archivo({
   subsets: ['latin', 'latin-ext'],
-  weight: ['500', '600', '700'],
+  weight: ['600', '700', '800', '900'],
   variable: '--font-display',
   display: 'swap',
 });
 
-const instrumentSerif = Instrument_Serif({
-  subsets: ['latin'],
-  weight: '400',
+const playfair = Playfair_Display({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['400', '500', '600', '700'],
   style: ['normal', 'italic'],
   variable: '--font-serif',
   display: 'swap',
@@ -37,13 +37,13 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'HUGO THIBAULT — Data, Code & Racing Performance',
+  title: 'Hugo Thibault — Official Website | Motorsport & Data Engineering',
   description:
-    'Hugo Thibault — Motorsport Telemetry & Data Engineer at Orange. 24h of Daytona Winner, Formula 4 & GT3 Sim-to-Real.',
+    'Hugo Thibault — Motorsport Telemetry & CX Cockpit Data Engineer at Orange. 24h Daytona Winner, Formula 4 & GT3 Sim-to-Real.',
   openGraph: {
-    title: 'HUGO THIBAULT — On Track // Off Track',
+    title: 'Hugo Thibault — On Track & Off Track',
     description:
-      'Interactive 3D Motorsport & Data Engineering Experience (ES / EN / FR).',
+      'Interactive 3D Motorsport Telemetry & Data Engineering Experience (ES / EN / FR).',
     type: 'website',
   },
 };
@@ -56,14 +56,10 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${oswald.variable} ${instrumentSerif.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      className={`${archivo.variable} ${playfair.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="bg-obsidian font-sans text-bone antialiased selection:bg-volt selection:text-obsidian">
-        <div
-          className="film-grain pointer-events-none fixed inset-0 z-[95] opacity-[0.028] mix-blend-overlay"
-          aria-hidden="true"
-        />
+      <body className="bg-cream font-sans text-ink antialiased selection:bg-lime selection:text-ink">
         {children}
       </body>
     </html>

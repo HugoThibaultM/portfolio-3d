@@ -9,33 +9,28 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        obsidian: {
-          DEFAULT: '#111112',
-          950: '#0B0B0C',
-          900: '#111112',
-          800: '#19191B',
-          700: '#242428',
+        cream: {
+          DEFAULT: '#F6F7F1',
+          soft: '#EBEDE4',
+          line: '#D9DDD0',
         },
-        volt: {
+        olive: {
+          DEFAULT: '#272922',
+          deep: '#1D1F19',
+          tint: '#3B3D35',
+          lime: '#A6BD37',
+        },
+        lime: {
           DEFAULT: '#D2FF00',
-          300: '#E2FF52',
-          400: '#D9FF26',
-          500: '#D2FF00',
-          600: '#B2D900',
+          hover: '#DCFF33',
         },
-        bone: {
-          DEFAULT: '#F3F3EE',
-          100: '#FAFAF7',
-          200: '#F3F3EE',
-          300: '#E4E4DC',
+        jet: {
+          DEFAULT: '#0A0A0A',
+          card: '#111111',
         },
-        smoke: {
-          300: '#C7C7CC',
-          400: '#9A9AA1',
-          500: '#6E6E75',
-        },
-        papaya: {
-          DEFAULT: '#FF5500',
+        ink: {
+          DEFAULT: '#181915',
+          muted: '#5D6056',
         },
       },
       fontFamily: {
@@ -44,19 +39,27 @@ const config: Config = {
         sans: ['var(--font-sans)', 'sans-serif'],
         mono: ['var(--font-mono)', 'monospace'],
       },
+      transitionTimingFunction: {
+        lando: 'cubic-bezier(0.65, 0.05, 0, 1)',
+      },
       keyframes: {
-        marquee: {
+        'marquee-left': {
           '0%': { transform: 'translate3d(0%, 0, 0)' },
           '100%': { transform: 'translate3d(-50%, 0, 0)' },
         },
-        'topo-drift': {
+        'marquee-right': {
+          '0%': { transform: 'translate3d(-50%, 0, 0)' },
+          '100%': { transform: 'translate3d(0%, 0, 0)' },
+        },
+        'blob-float': {
           '0%, 100%': { transform: 'translate3d(0, 0, 0) scale(1)' },
-          '50%': { transform: 'translate3d(-1.5%, 1.2%, 0) scale(1.03)' },
+          '50%': { transform: 'translate3d(18px, -14px, 0) scale(1.04)' },
         },
       },
       animation: {
-        marquee: 'marquee 24s linear infinite',
-        'topo-drift': 'topo-drift 18s ease-in-out infinite',
+        'marquee-left': 'marquee-left 28s linear infinite',
+        'marquee-right': 'marquee-right 30s linear infinite',
+        'blob-float': 'blob-float 16s ease-in-out infinite',
       },
     },
   },

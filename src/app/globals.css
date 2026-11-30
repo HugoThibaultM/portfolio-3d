@@ -3,9 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --bg-obsidian: #111112;
-  --accent-volt: #d2ff00;
-  --bg-bone: #f3f3ee;
+  --color-cream: #f6f7f1;
+  --color-olive: #272922;
+  --color-olive-lime: #a6bd37;
+  --color-lime: #d2ff00;
+  --color-jet: #0a0a0a;
+  --color-ink: #181915;
+  --cubic-default: cubic-bezier(0.65, 0.05, 0, 1);
 }
 
 * {
@@ -13,8 +17,8 @@
 }
 
 html {
-  background-color: #111112;
-  color: #f3f3ee;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -34,22 +38,22 @@ html.lenis body {
 }
 
 body {
-  background-color: #111112;
-  overflow-x: hidden;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  overflow-x: clip;
 }
 
 ::selection {
   background: #d2ff00;
-  color: #111112;
+  color: #181915;
 }
 
-/* Sleek Volt Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #111112;
+  background: #272922;
 }
 
 ::-webkit-scrollbar-thumb {
@@ -62,46 +66,39 @@ body {
   font-feature-settings: "tnum" 1, "zero" 1;
 }
 
-/* Hollow outline monumental display text (Lando Norris Hero background lockup style) */
-.text-stroke-bone {
-  -webkit-text-stroke: 1.5px rgba(243, 243, 238, 0.22);
-  color: transparent;
+/* Lando-style vertical split-text slide hover on buttons */
+.lando-btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.45s var(--cubic-default),
+    background-color 0.35s var(--cubic-default),
+    box-shadow 0.35s var(--cubic-default);
 }
 
-.text-stroke-volt {
-  -webkit-text-stroke: 1.5px rgba(210, 255, 0, 0.55);
-  color: transparent;
+.lando-btn-label {
+  display: inline-block;
+  text-shadow: 0px 1.6em currentColor;
+  transition: transform 0.45s var(--cubic-default);
 }
 
-.text-stroke-obsidian {
-  -webkit-text-stroke: 1.5px rgba(17, 17, 18, 0.25);
-  color: transparent;
+.lando-btn:hover .lando-btn-label {
+  transform: translateY(-1.6em);
 }
 
-/* Organic blob / motorsport pill mask */
-.blob-card-mask {
-  border-radius: 28px;
+/* 3D Perspective Stage Helpers */
+.perspective-stage {
+  perspective: 1400px;
+  transform-style: preserve-3d;
 }
 
-/* Signature SVG stroke draw animation */
-@keyframes signature-draw {
-  0% {
-    stroke-dashoffset: 680;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
+/* Elliptical hover reveal on Hall-of-Fame chamfered cards */
+.chamfer-reveal-overlay {
+  clip-path: ellipse(110% 0% at 50% 0%);
+  transition: clip-path 0.65s var(--cubic-default);
 }
 
-.animate-signature {
-  stroke-dasharray: 680;
-  stroke-dashoffset: 680;
-  animation: signature-draw 2.1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
-}
-
-/* Subtle cinema film texture */
-.film-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.5'/%3E%3C/svg%3E");
+.group:hover .chamfer-reveal-overlay {
+  clip-path: ellipse(140% 140% at 50% 0%);
 }
 
 section[id] {

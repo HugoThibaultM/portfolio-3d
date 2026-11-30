@@ -15,15 +15,15 @@ export function MagneticCursor() {
     setEnabled(true);
     document.body.classList.add('custom-cursor-ready');
 
-    let targetX = window.innerWidth * 0.5;
-    let targetY = window.innerHeight * 0.5;
-    let currentX = targetX;
-    let currentY = targetY;
+    let tx = window.innerWidth * 0.5;
+    let ty = window.innerHeight * 0.5;
+    let cx = tx;
+    let cy = ty;
     let rafId = 0;
 
     const onMove = (e: MouseEvent) => {
-      targetX = e.clientX;
-      targetY = e.clientY;
+      tx = e.clientX;
+      ty = e.clientY;
       const el = e.target as HTMLElement | null;
       setHovered(
         Boolean(el?.closest('a, button, input, textarea, [data-cursor="interactive"]'))
@@ -31,10 +31,10 @@ export function MagneticCursor() {
     };
 
     const tick = () => {
-      currentX += (targetX - currentX) * 0.22;
-      currentY += (targetY - currentY) * 0.22;
+      cx += (tx - cx) * 0.24;
+      cy += (ty - cy) * 0.24;
       if (cursorRef.current) {
-        cursorRef.current.style.transform = `translate3d(${currentX}px, ${currentY}px, 0)`;
+        cursorRef.current.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
       }
       rafId = requestAnimationFrame(tick);
     };
@@ -54,14 +54,14 @@ export function MagneticCursor() {
   return (
     <div
       ref={cursorRef}
-      className="pointer-events-none fixed left-0 top-0 z-[140] hidden mix-blend-difference md:block will-change-transform"
+      className="pointer-events-none fixed left-0 top-0 z-[150] hidden md:block will-change-transform"
       aria-hidden="true"
     >
       <div
-        className={`rounded-full bg-volt transition-all duration-300 ease-out ${
+        className={`rounded-full transition-all duration-300 ease-lando ${
           hovered
-            ? '-ml-7 -mt-7 h-14 w-14 opacity-95'
-            : '-ml-2 -mt-2 h-4 w-4 opacity-100'
+            ? '-ml-5 -mt-5 h-10 w-10 border-2 border-lime bg-lime/25 scale-110'
+            : '-ml-1.5 -mt-1.5 h-3 w-3 bg-ink ring-2 ring-lime'
         }`}
       />
     </div>

@@ -2,6 +2,8 @@ import { create } from 'zustand';
 
 export type Locale = 'es' | 'en' | 'fr';
 
+export type NavTheme = 'dark-ink' | 'light-cream';
+
 export type TrackMode = 'on-track' | 'off-track';
 
 export type SectorId =
@@ -18,6 +20,7 @@ export type TrackSessionId = 'jarama' | 'silverstone' | 'ivalo' | 'monaco';
 
 interface PitWallState {
   locale: Locale;
+  navTheme: NavTheme;
   trackMode: TrackMode;
   bootComplete: boolean;
   audioEnabled: boolean;
@@ -29,6 +32,7 @@ interface PitWallState {
   fps: number;
 
   setLocale: (locale: Locale) => void;
+  setNavTheme: (theme: NavTheme) => void;
   setTrackMode: (mode: TrackMode) => void;
   setBootComplete: (ready: boolean) => void;
   toggleAudio: () => void;
@@ -44,6 +48,7 @@ interface PitWallState {
 
 export const usePitWallStore = create<PitWallState>((set) => ({
   locale: 'es',
+  navTheme: 'dark-ink',
   trackMode: 'on-track',
   bootComplete: false,
   audioEnabled: false,
@@ -60,11 +65,13 @@ export const usePitWallStore = create<PitWallState>((set) => ({
         window.localStorage.setItem('ht-pitwall-locale', locale);
         document.documentElement.lang = locale;
       } catch {
-        // Ignore storage restrictions
+        // Ignore storage errors
       }
     }
     set({ locale });
   },
+
+  setNavTheme: (navTheme) => set({ navTheme }),
 
   setTrackMode: (trackMode) => set({ trackMode }),
 
