@@ -91,10 +91,29 @@ export interface Dictionary {
     chapter: string;
     title: string;
     paragraphs: string[];
+    paragraphTags: string[];
     calloutTitle: string;
     calloutBody: string;
     consoleTitle: string;
     consoleStatus: string;
+    runDiagnosticLabel: string;
+    runningLabel: string;
+    diagnosticOutput: {
+      orange: string[];
+      motorsport: string[];
+      academic: string[];
+    };
+    lidarModule: {
+      header: string;
+      subHeader: string;
+      modes: {
+        lidar: string;
+        thermal: string;
+        contour: string;
+      };
+      slotHint: string;
+      dragHint: string;
+    };
   };
   simToReal: {
     chapter: string;

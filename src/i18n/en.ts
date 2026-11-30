@@ -78,11 +78,46 @@ export const en: Dictionary = {
       'Competing in the F1 Esports Challenger Series and winning the 24 Hours of Daytona instilled one core principle: telemetry never lies. Raw sensor streams expose thermal compound degradation, apex inefficiencies, and fuel windows with surgical precision under extreme pressure.',
       'Today I bring that exact pit-wall mindset to the CX Cockpit Analytics team at Orange Spain while completing my B.Sc. in Computer Engineering: monitoring live operational streams, engineering reliable ETL pipelines, and crafting executive cockpits that turn complex data into immediate action.',
     ],
+    paragraphTags: [
+      '01 // 60 HZ TELEMETRY ORIGINS',
+      '02 // 24-HOUR ENDURANCE PRECISION',
+      '03 // ENTERPRISE DATA AT ORANGE CX',
+    ],
     calloutTitle: 'Performance engineering across physical & digital twins',
     calloutBody:
       'Rare intersection of predictive data modeling, automated Python telemetry ingestion, and empirical real-world track correlation aboard Formula 4 open-wheelers, GT3 machinery, and sub-zero Arctic ice testing.',
     consoleTitle: 'SYSTEM_PROFILE // TELEMETRY_KERNEL',
     consoleStatus: 'STABLE_BUILD · LATENCY 12ms · READY',
+    runDiagnosticLabel: 'RUN KERNEL',
+    runningLabel: 'EXECUTING...',
+    diagnosticOutput: {
+      orange: [
+        '[ETL_INGEST] 1.42M customer experience events validated with zero drop',
+        '[SQL_ENGINE] Live NPS / CSAT / FCR analytical views aggregated in 11.4 ms',
+        '[POWER_BI] Semantic DAX model synced with CX Executive Cockpit ✓',
+      ],
+      motorsport: [
+        '[DAYTONA_24H] Double night stint verified · 0x incidents · P1 Overall Winner',
+        '[JARAMA_F4] Turn 1 hydraulic release delta (-0.08s) correlated',
+        '[MOTEC_SYNC] 60 Hz telemetry aligned across F4, GT3 & Arctic Ice ✓',
+      ],
+      academic: [
+        '[QUERY_OK] 1 record fetched from academic_kernel (0.38 ms)',
+        '[DEGREE] B.Sc. in Computer Engineering · Data Science, Systems & Software',
+        '[STACK_LINK] C/C++ Algorithms + Python Data + Relational DBs online ✓',
+      ],
+    },
+    lidarModule: {
+      header: 'VOLUMETRIC LIDAR SCANNER // BIOMETRIC TWIN',
+      subHeader: '18,432 GPU POINTS · REAL-TIME DEPTH RELIEF',
+      modes: {
+        lidar: 'LIDAR CLOUD',
+        thermal: 'THERMAL IR',
+        contour: 'CAD CONTOUR',
+      },
+      slotHint: 'F1 HELMET TWIN ACTIVE · SLOT ARMED FOR 3D PORTRAIT',
+      dragHint: 'MOVE CURSOR TO PROBE 3D DEPTH RELIEF',
+    },
   },
   simToReal: {
     chapter: 'CHAPTER 02 // EMPIRICAL TRACK VALIDATION',

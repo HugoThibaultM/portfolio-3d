@@ -10,7 +10,13 @@ export const SITE_CONFIG = {
   email: 'hugothmc@gmail.com',
   githubUrl: 'https://github.com/HugoThibaultM',
   repoUrl: 'https://github.com/HugoThibaultM/portfolio-3d',
-  // Ready to plug in exact LinkedIn slug once confirmed by Hugo
+
+  // =========================================================================
+  // FINAL-PASS PERSONAL SLOTS (to be filled in one batch at the end)
+  // =========================================================================
   linkedinUrl: 'https://www.linkedin.com/search/results/all/?keywords=Hugo%20Thibault%20Orange',
-  cvPath: '#contact',
+  universityName: 'Universidad · Madrid (Grado en Ingeniería Informática)',
+  // Drop portrait image path here (e.g. '/assets/hugo-portrait.jpg') to auto-switch LiDAR 3D from Helmet Twin to Real Photo Depth Relief
+  portraitImageUrl: '' as string,
+  cvPdfUrl: '#contact',
 } as const;

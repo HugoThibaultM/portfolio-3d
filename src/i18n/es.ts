@@ -78,11 +78,46 @@ export const es: Dictionary = {
       'Competir en las F1 Esports Challenger Series y ganar las 24 Horas de Daytona en iRacing me grabó una lección innegociable: la telemetría nunca miente. Los datos crudos permiten diagnosticar degradación térmica de compuestos, ineficiencias en la trazada y ventanas críticas de consumo bajo presión extrema.',
       'Hoy aplico esa misma mentalidad en el equipo de CX Cockpit Analytics en Orange España mientras curso Ingeniería Informática: monitorizar flujos masivos en tiempo real, automatizar pipelines ETL fiables y diseñar cuadros de mando que convierten métricas complejas en decisiones operativas inmediatas.',
     ],
+    paragraphTags: [
+      '01 // ORIGEN EN TELEMETRÍA DE 60 HZ',
+      '02 // PRECISIÓN BAJO ESTRÉS DE 24 HORAS',
+      '03 // ARQUITECTURA DE DATOS EN ORANGE CX',
+    ],
     calloutTitle: 'Ingeniería aplicada al rendimiento físico y digital',
     calloutBody:
       'Combinación singular de modelado analítico, adquisición automatizada de datos en Python y validación empírica en pista real al volante de monoplazas de Fórmula 4, maquinaria GT3 y conducción sobre hielo ártico.',
     consoleTitle: 'SYSTEM_PROFILE // TELEMETRY_KERNEL',
     consoleStatus: 'STABLE_BUILD · LATENCY 12ms · READY',
+    runDiagnosticLabel: 'EJECUTAR KERNEL',
+    runningLabel: 'COMPILANDO...',
+    diagnosticOutput: {
+      orange: [
+        '[ETL_INGEST] 1.42M eventos de experiencia de cliente validados sin pérdida',
+        '[SQL_ENGINE] Vistas analíticas de NPS / CSAT / FCR agregadas en 11.4 ms',
+        '[POWER_BI] Modelo semántico DAX sincronizado con CX Executive Cockpit ✓',
+      ],
+      motorsport: [
+        '[DAYTONA_24H] Doble stint nocturno verificado · 0x incidentes · P1 Absoluto',
+        '[JARAMA_F4] Delta de descompresión hidráulica T1 (-0.08s) correlacionado',
+        '[MOTEC_SYNC] Telemetría de 60 Hz alineada con modelo físico GT3 / Ice ✓',
+      ],
+      academic: [
+        '[QUERY_OK] 1 registro devuelto desde academic_kernel (0.38 ms)',
+        '[DEGREE] Grado en Ingeniería Informática · Data Science, Systems & Software',
+        '[STACK_LINK] Algoritmia C/C++ + Python Data + Bases Relacionales activas ✓',
+      ],
+    },
+    lidarModule: {
+      header: 'ESCÁNER VOLUMÉTRICO LIDAR // GEMELO BIOMÉTRICO',
+      subHeader: '18,432 PUNTOS GPU · PROFUNDIDAD EN TIEMPO REAL',
+      modes: {
+        lidar: 'NUBE LIDAR',
+        thermal: 'IR TÉRMICO',
+        contour: 'MALLA CAD',
+      },
+      slotHint: 'MODO CASCO F1 ACTIVO · HUECO LISTO PARA RETRATO 3D',
+      dragHint: 'MUEVE EL CURSOR PARA ESCANEAR EL RELIEVE 3D',
+    },
   },
   simToReal: {
     chapter: 'CAPÍTULO 02 // VALIDACIÓN FÍSICA',

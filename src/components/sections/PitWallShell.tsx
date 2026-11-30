@@ -6,7 +6,6 @@ import {
   ArrowUpRight,
   Copy,
   Check,
-  Terminal,
   Cpu,
   Database,
   Trophy,
@@ -20,6 +19,9 @@ import { SITE_CONFIG } from '@/config/site';
 import { usePitWallStore, type TrackSessionId } from '@/store/usePitWallStore';
 import { scrollToSector } from '@/components/providers/SmoothScrollProvider';
 import { playTactileClick } from '@/lib/pitWallAudio';
+import { KineticHeadline, TelemetryStoryBlock } from '@/components/ui/KineticReveal';
+import { TelemetryKernelConsole } from '@/components/about/TelemetryKernelConsole';
+import { LidarPortraitStage } from '@/components/about/LidarPortraitStage';
 
 function GithubMark({ className = 'h-4 w-4' }: { className?: string }) {
   return (
@@ -58,7 +60,6 @@ export function PitWallShell() {
   const activeTrackId = usePitWallStore((s) => s.activeTrackId);
   const setActiveTrackId = usePitWallStore((s) => s.setActiveTrackId);
 
-  const [consoleTab, setConsoleTab] = useState<'orange' | 'motorsport' | 'academic'>('orange');
   const [telemetryPreset, setTelemetryPreset] = useState<'jarama' | 'silverstone'>('jarama');
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [formSent, setFormSent] = useState(false);
@@ -219,31 +220,27 @@ export function PitWallShell() {
       </section>
 
       {/* =====================================================================
-          ACT 02 // ABOUT — ORIGIN STORY & INTERACTIVE KERNEL CONSOLE
+          ACT 02 // ABOUT — ORIGIN STORY, LIDAR 3D TWIN & LIVE KERNEL CONSOLE
       ===================================================================== */}
       <section
         id="about"
         className="relative mx-auto max-w-[1440px] px-4 py-24 sm:px-6 lg:px-10"
       >
-        <div className="mb-12">
-          <div className="font-mono text-xs uppercase tracking-[0.24em] text-papaya">
-            {dict.about.chapter}
-          </div>
-          <h2 className="mt-2 max-w-3xl font-display text-3xl font-bold tracking-tight text-titanium-100 sm:text-5xl">
-            {dict.about.title}
-          </h2>
-        </div>
+        <KineticHeadline
+          eyebrow={dict.about.chapter}
+          title={dict.about.title}
+          accent="papaya"
+        />
 
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          {/* Editorial Narrative */}
-          <div className="space-y-5 lg:col-span-7">
-            {dict.about.paragraphs.map((paragraph, i) => (
-              <p key={i} className="text-base leading-relaxed text-titanium-300 sm:text-[17px]">
-                {paragraph}
-              </p>
-            ))}
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+          {/* Left: Scroll-Illuminated Telemetry Story + Engineering Callout */}
+          <div className="lg:col-span-7">
+            <TelemetryStoryBlock
+              paragraphs={dict.about.paragraphs}
+              tags={dict.about.paragraphTags}
+            />
 
-            <div className="pit-panel mt-6 border-l-2 border-l-papaya p-6">
+            <div className="pit-panel mt-8 border-l-2 border-l-papaya p-6">
               <div className="flex items-center gap-2 font-display text-base font-bold text-titanium-100">
                 <Sparkles className="h-4 w-4 text-papaya" />
                 <span>{dict.about.calloutTitle}</span>
@@ -254,87 +251,10 @@ export function PitWallShell() {
             </div>
           </div>
 
-          {/* Multi-Tab Interactive SYSTEM_PROFILE Console */}
-          <div className="lg:col-span-5">
-            <div className="pit-panel overflow-hidden">
-              <div className="flex items-center justify-between border-b border-white/10 bg-carbon-950/90 px-4 py-3 font-mono text-[11px]">
-                <div className="flex items-center gap-2 text-titanium-200">
-                  <Terminal className="h-3.5 w-3.5 text-papaya" />
-                  <span>{dict.about.consoleTitle}</span>
-                </div>
-                <span className="text-[10px] text-telemetry-green">{dict.about.consoleStatus}</span>
-              </div>
-
-              {/* Executable Console Tabs */}
-              <div className="flex border-b border-white/10 bg-carbon-900/70 font-mono text-[11px]">
-                {[
-                  { id: 'orange', label: 'orange_cx.py' },
-                  { id: 'motorsport', label: 'motorsport.json' },
-                  { id: 'academic', label: 'degree_core.sql' },
-                ].map((tab) => (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => {
-                      triggerClick(1020);
-                      setConsoleTab(tab.id as 'orange' | 'motorsport' | 'academic');
-                    }}
-                    className={`border-r border-white/10 px-3.5 py-2 transition-colors ${
-                      consoleTab === tab.id
-                        ? 'bg-papaya/15 text-papaya font-semibold'
-                        : 'text-titanium-400 hover:text-titanium-100'
-                    }`}
-                    data-cursor="interactive"
-                  >
-                    {tab.label}
-                  </button>
-                ))}
-              </div>
-
-              <div className="p-5 font-mono text-xs leading-6 text-titanium-300">
-                {consoleTab === 'orange' && (
-                  <pre className="overflow-x-auto whitespace-pre-wrap">
-{`class OrangeCXCockpit:
-    role = "CX Cockpit Analytics"
-    location = "Madrid, ES"
-    pipeline = ["SQL", "Python ETL", "Power BI DAX"]
-    live_kpis = ["NPS", "CSAT", "FCR", "SLA_Resolution"]
-
-    def decision_latency(self) -> str:
-        return "REAL_TIME_OPERATIONAL_SYNC"`}
-                  </pre>
-                )}
-
-                {consoleTab === 'motorsport' && (
-                  <pre className="overflow-x-auto whitespace-pre-wrap">
-{`{
-  "endurance_peak": "24h Daytona Winner (iRacing)",
-  "spa_24h": "P3 Overall GT3 Dynamic Weather",
-  "f4_title": "2024 FIA F4 Regional Champion",
-  "esports_rank": "Top 10 F1 Esports Spain (KR Gaming)",
-  "real_track_tests": [
-    "Formula 4 // Jarama",
-    "GT3 // Silverstone GP",
-    "McLaren Ice // Ivalo -22C"
-  ]
-}`}
-                  </pre>
-                )}
-
-                {consoleTab === 'academic' && (
-                  <pre className="overflow-x-auto whitespace-pre-wrap">
-{`SELECT
-  engineer_name,
-  degree_program,
-  specialization
-FROM academic_kernel
-WHERE engineer_name = 'Hugo Thibault'
-  AND degree_program = 'B.Sc. Computer Engineering'
-  AND focus IN ('Data Science', 'Software Systems', 'Algorithms');`}
-                  </pre>
-                )}
-              </div>
-            </div>
+          {/* Right: 3D Volumetric LiDAR Scanner + Live Executable Kernel Console */}
+          <div className="space-y-6 lg:col-span-5">
+            <LidarPortraitStage />
+            <TelemetryKernelConsole />
           </div>
         </div>
       </section>
@@ -607,14 +527,11 @@ WHERE engineer_name = 'Hugo Thibault'
         id="experience"
         className="relative mx-auto max-w-[1440px] px-4 py-24 sm:px-6 lg:px-10"
       >
-        <div className="mb-12">
-          <div className="font-mono text-xs uppercase tracking-[0.24em] text-papaya">
-            {dict.experience.chapter}
-          </div>
-          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-titanium-100 sm:text-5xl">
-            {dict.experience.title}
-          </h2>
-        </div>
+        <KineticHeadline
+          eyebrow={dict.experience.chapter}
+          title={dict.experience.title}
+          accent="papaya"
+        />
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Orange CX Cockpit Analytics */}
@@ -707,14 +624,11 @@ WHERE engineer_name = 'Hugo Thibault'
         id="stack"
         className="relative mx-auto max-w-[1440px] px-4 py-24 sm:px-6 lg:px-10"
       >
-        <div className="mb-12">
-          <div className="font-mono text-xs uppercase tracking-[0.24em] text-lidar">
-            {dict.stack.chapter}
-          </div>
-          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-titanium-100 sm:text-5xl">
-            {dict.stack.title}
-          </h2>
-        </div>
+        <KineticHeadline
+          eyebrow={dict.stack.chapter}
+          title={dict.stack.title}
+          accent="lidar"
+        />
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
           {dict.stack.groups.map((group, gIdx) => (
@@ -762,14 +676,11 @@ WHERE engineer_name = 'Hugo Thibault'
         id="achievements"
         className="relative mx-auto max-w-[1440px] px-4 py-24 sm:px-6 lg:px-10"
       >
-        <div className="mb-12">
-          <div className="font-mono text-xs uppercase tracking-[0.24em] text-papaya">
-            {dict.achievements.chapter}
-          </div>
-          <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-titanium-100 sm:text-5xl">
-            {dict.achievements.title}
-          </h2>
-        </div>
+        <KineticHeadline
+          eyebrow={dict.achievements.chapter}
+          title={dict.achievements.title}
+          accent="papaya"
+        />
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {dict.achievements.items.map((item) => (

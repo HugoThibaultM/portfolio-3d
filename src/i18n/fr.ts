@@ -78,11 +78,46 @@ export const fr: Dictionary = {
       'Concourir en F1 Esports Challenger Series et remporter les 24 Heures de Daytona sur iRacing m’a enseigné une règle absolue : la télémétrie ne ment jamais. Les flux bruts révèlent avec une précision chirurgicale la dégradation thermique des gommes, les pertes en entrée de virage et les fenêtres de consommation sous pression extrême.',
       'Aujourd’hui, j’applique cette même exigence au sein de l’équipe CX Cockpit Analytics chez Orange Espagne tout en poursuivant mon diplôme d’Ingénierie Informatique : superviser des flux temps réel, bâtir des pipelines ETL robustes et concevoir des cockpits décisionnels opérationnels.',
     ],
+    paragraphTags: [
+      '01 // ORIGINES TÉLÉMÉTRIQUES 60 HZ',
+      '02 // RIGUEUR ENDURANCE 24 HEURES',
+      '03 // ARCHITECTURE DATA CHEZ ORANGE CX',
+    ],
     calloutTitle: 'Ingénierie appliquée à la haute performance',
     calloutBody:
       'Alliance rare entre modélisation analytique, acquisition automatisée sous Python et validation empirique sur circuit réel au volant de monoplaces Formule 4, de GT3 et sur glace arctique.',
     consoleTitle: 'SYSTEM_PROFILE // TELEMETRY_KERNEL',
     consoleStatus: 'STABLE_BUILD · LATENCE 12ms · PRÊT',
+    runDiagnosticLabel: 'EXÉCUTER KERNEL',
+    runningLabel: 'EXÉCUTION...',
+    diagnosticOutput: {
+      orange: [
+        '[ETL_INGEST] 1,42M d’événements parcours client validés sans perte',
+        '[SQL_ENGINE] Vues analytiques NPS / CSAT / FCR agrégées en 11,4 ms',
+        '[POWER_BI] Modèle sémantique DAX synchronisé avec le Cockpit CX ✓',
+      ],
+      motorsport: [
+        '[DAYTONA_24H] Double relais nocturne vérifié · 0x incident · Vainqueur P1',
+        '[JARAMA_F4] Delta hydraulique virage 1 (-0,08 s) corrélé sur piste',
+        '[MOTEC_SYNC] Télémétrie 60 Hz alignée sur F4, GT3 & Glace Arctique ✓',
+      ],
+      academic: [
+        '[QUERY_OK] 1 ligne extraite depuis academic_kernel (0,38 ms)',
+        '[DIPLÔME] Ingénierie Informatique · Data Science, Systèmes & Logiciel',
+        '[STACK_LINK] Algorithmes C/C++ + Python Data + Bases SQL actifs ✓',
+      ],
+    },
+    lidarModule: {
+      header: 'SCANNER VOLUMÉTRIQUE LIDAR // JUMEAU BIOMÉTRIQUE',
+      subHeader: '18 432 POINTS GPU · RELIEF 3D TEMPS RÉEL',
+      modes: {
+        lidar: 'NUAGE LIDAR',
+        thermal: 'IR THERMIQUE',
+        contour: 'MAILLAGE CAD',
+      },
+      slotHint: 'JUMEAU CASQUE F1 ACTIF · PRÊT POUR PORTRAIT 3D',
+      dragHint: 'DÉPLACEZ LE CURSEUR POUR SONDER LE RELIEF 3D',
+    },
   },
   simToReal: {
     chapter: 'CHAPITRE 02 // VALIDATION SUR PISTE',
