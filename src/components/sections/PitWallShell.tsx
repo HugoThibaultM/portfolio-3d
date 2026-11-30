@@ -102,49 +102,6 @@ export function PitWallShell() {
 
   return (
     <div className="relative z-10 pb-24 pt-20">
-      {/* PERSISTENT BACKGROUND MOUNT POINT FOR BLOCK 2 WEBGL 3D WIND-TUNNEL */}
-      <div
-        id="webgl-windtunnel-stage"
-        className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
-        aria-hidden="true"
-      >
-        {/* Subtle aerodynamic CFD vector horizon lines (upgraded to full 50k GPGPU 3D mesh in Block 2) */}
-        <svg
-          className="absolute right-[-8%] top-[12%] h-[72vh] w-[72vw] opacity-25"
-          viewBox="0 0 900 500"
-          fill="none"
-        >
-          <path
-            d="M 40 310 C 240 305, 340 210, 560 205 C 710 200, 810 245, 890 235"
-            stroke="url(#cfd-papaya)"
-            strokeWidth="1.5"
-          />
-          <path
-            d="M 10 345 C 260 340, 380 250, 590 245 C 740 240, 820 275, 895 270"
-            stroke="url(#cfd-lidar)"
-            strokeWidth="1.2"
-          />
-          <path
-            d="M 80 275 C 250 270, 330 168, 545 168 C 700 168, 795 210, 885 198"
-            stroke="url(#cfd-lidar)"
-            strokeWidth="1"
-            strokeDasharray="6 6"
-          />
-          <defs>
-            <linearGradient id="cfd-papaya" x1="0" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#FF5500" stopOpacity="0" />
-              <stop offset="45%" stopColor="#FF5500" stopOpacity="0.9" />
-              <stop offset="100%" stopColor="#00F0FF" stopOpacity="0.1" />
-            </linearGradient>
-            <linearGradient id="cfd-lidar" x1="0" y1="0" x2="900" y2="0" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#00F0FF" stopOpacity="0" />
-              <stop offset="50%" stopColor="#00F0FF" stopOpacity="0.75" />
-              <stop offset="100%" stopColor="#FF5500" stopOpacity="0" />
-            </linearGradient>
-          </defs>
-        </svg>
-      </div>
-
       {/* =====================================================================
           ACT 01 // HERO — CODE, DATA & RACING PERFORMANCE
       ===================================================================== */}
