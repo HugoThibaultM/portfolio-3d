@@ -1,0 +1,73 @@
+import { create } from 'zustand';
+
+export type Locale = 'es' | 'en' | 'fr';
+
+export type SectorId =
+  | 'hero'
+  | 'about'
+  | 'sim-to-real'
+  | 'telemetry'
+  | 'experience'
+  | 'stack'
+  | 'achievements'
+  | 'contact';
+
+export type TrackSessionId = 'jarama' | 'silverstone' | 'ivalo' | 'monaco';
+
+interface PitWallState {
+  locale: Locale;
+  bootComplete: boolean;
+  audioEnabled: boolean;
+  activeSector: SectorId;
+  activeTrackId: TrackSessionId;
+  scrollProgress: number;
+  scrollVelocityKmh: number;
+  scrollGForce: number;
+  fps: number;
+
+  setLocale: (locale: Locale) => void;
+  setBootComplete: (ready: boolean) => void;
+  toggleAudio: () => void;
+  setActiveSector: (sector: SectorId) => void;
+  setActiveTrackId: (trackId: TrackSessionId) => void;
+  setTelemetryMetrics: (metrics: {
+    scrollProgress?: number;
+    scrollVelocityKmh?: number;
+    scrollGForce?: number;
+    fps?: number;
+  }) => void;
+}
+
+export const usePitWallStore = create<PitWallState>((set) => ({
+  locale: 'es',
+  bootComplete: false,
+  audioEnabled: false,
+  activeSector: 'hero',
+  activeTrackId: 'jarama',
+  scrollProgress: 0,
+  scrollVelocityKmh: 0,
+  scrollGForce: 0,
+  fps: 60,
+
+  setLocale: (locale) => {
+    if (typeof window !== 'undefined') {
+      try {
+        window.localStorage.setItem('ht-pitwall-locale', locale);
+        document.documentElement.lang = locale;
+      } catch {
+        // Ignore storage restrictions
+      }
+    }
+    set({ locale });
+  },
+
+  setBootComplete: (bootComplete) => set({ bootComplete }),
+
+  toggleAudio: () => set((state) => ({ audioEnabled: !state.audioEnabled })),
+
+  setActiveSector: (activeSector) => set({ activeSector }),
+
+  setActiveTrackId: (activeTrackId) => set({ activeTrackId }),
+
+  setTelemetryMetrics: (metrics) => set((state) => ({ ...state, ...metrics })),
+}));

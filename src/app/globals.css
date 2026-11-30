@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-carbon: #050608;
+  --surface-carbon: #0a0d12;
+  --accent-papaya: #ff5500;
+  --accent-lidar: #00f0ff;
+  --accent-green: #00ff88;
+  --text-primary: #f4f6fa;
+  --text-secondary: #b8c2d1;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg-carbon);
+  color: var(--text-primary);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  background-color: var(--bg-carbon);
+  overflow-x: hidden;
+  selection-background-color: #ff5500;
+}
+
+::selection {
+  background: rgba(255, 85, 0, 0.85);
+  color: #050608;
+}
+
+/* Custom ultra-slim Pit-Wall scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050608;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff5500 0%, #00f0ff 100%);
+  border-radius: 0px;
+}
+
+/* Tabular numbers for 60Hz telemetry stability */
+.tabular-telemetry {
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-feature-settings: "tnum" 1, "zero" 1;
+}
+
+/* Optical Pit-Wall calibration grid */
+.pit-grid-backdrop {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 35%, transparent 100%);
+}
+
+/* Chamfered technical Pit-Wall module */
+.pit-panel {
+  position: relative;
+  background: linear-gradient(155deg, rgba(15, 20, 28, 0.82) 0%, rgba(8, 10, 15, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pit-panel::before,
+.pit-panel::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  transition: border-color 0.3s ease;
+}
+
+.pit-panel::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1.5px solid rgba(255, 85, 0, 0.65);
+  border-left: 1.5px solid rgba(255, 85, 0, 0.65);
+}
+
+.pit-panel::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1.5px solid rgba(0, 240, 255, 0.55);
+  border-right: 1.5px solid rgba(0, 240, 255, 0.55);
+}
+
+.pit-panel:hover {
+  border-color: rgba(255, 85, 0, 0.32);
+  box-shadow: 0 18px 50px -20px rgba(255, 85, 0, 0.22),
+    0 0 0 1px rgba(255, 85, 0, 0.12) inset;
+}
+
+/* Chamfered tactical CTA button */
+.pit-btn-primary {
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+.pit-btn-secondary {
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+
+/* Subtle cinema film grain overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+/* Anchor offset so HUD never covers headings */
+section[id] {
+  scroll-margin-top: 96px;
+}
+
+@media (pointer: fine) {
+  body.custom-cursor-ready,
+  body.custom-cursor-ready a,
+  body.custom-cursor-ready button {
+    cursor: none;
+  }
+}
