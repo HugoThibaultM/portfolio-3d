@@ -3,13 +3,11 @@
 @tailwind utilities;
 
 :root {
-  --color-cream: #f6f7f1;
-  --color-olive: #272922;
-  --color-olive-lime: #a6bd37;
-  --color-lime: #d2ff00;
-  --color-jet: #0a0a0a;
-  --color-ink: #181915;
-  --cubic-default: cubic-bezier(0.65, 0.05, 0, 1);
+  --color-glacier: #f4f5f7;
+  --color-midnight: #0d1017;
+  --color-signal: #ff4d00;
+  --color-arctic: #38bdf8;
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * {
@@ -17,8 +15,8 @@
 }
 
 html {
-  background-color: var(--color-cream);
-  color: var(--color-ink);
+  background-color: var(--color-glacier);
+  color: #12151c;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -38,14 +36,14 @@ html.lenis body {
 }
 
 body {
-  background-color: var(--color-cream);
-  color: var(--color-ink);
+  background-color: var(--color-glacier);
+  color: #12151c;
   overflow-x: clip;
 }
 
 ::selection {
-  background: #d2ff00;
-  color: #181915;
+  background: #ff4d00;
+  color: #f4f5f7;
 }
 
 ::-webkit-scrollbar {
@@ -53,11 +51,11 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #272922;
+  background: #0d1017;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d2ff00;
+  background: linear-gradient(180deg, #ff4d00 0%, #38bdf8 100%);
   border-radius: 999px;
 }
 
@@ -66,39 +64,37 @@ body {
   font-feature-settings: "tnum" 1, "zero" 1;
 }
 
-/* Lando-style vertical split-text slide hover on buttons */
-.lando-btn {
+/* Swiss kinetic split-text hover button */
+.ht-btn {
   position: relative;
   overflow: hidden;
-  transition: transform 0.45s var(--cubic-default),
-    background-color 0.35s var(--cubic-default),
-    box-shadow 0.35s var(--cubic-default);
+  transition: transform 0.4s var(--ease-expo),
+    background-color 0.3s var(--ease-expo),
+    box-shadow 0.35s var(--ease-expo);
 }
 
-.lando-btn-label {
+.ht-btn-label {
   display: inline-block;
   text-shadow: 0px 1.6em currentColor;
-  transition: transform 0.45s var(--cubic-default);
+  transition: transform 0.42s var(--ease-expo);
 }
 
-.lando-btn:hover .lando-btn-label {
+.ht-btn:hover .ht-btn-label {
   transform: translateY(-1.6em);
 }
 
-/* 3D Perspective Stage Helpers */
-.perspective-stage {
+/* 3D Perspective Stage */
+.perspective-1400 {
   perspective: 1400px;
   transform-style: preserve-3d;
 }
 
-/* Elliptical hover reveal on Hall-of-Fame chamfered cards */
-.chamfer-reveal-overlay {
-  clip-path: ellipse(110% 0% at 50% 0%);
-  transition: clip-path 0.65s var(--cubic-default);
-}
-
-.group:hover .chamfer-reveal-overlay {
-  clip-path: ellipse(140% 140% at 50% 0%);
+/* Specular 3D glass card surface */
+.ht-glass-dark {
+  background: linear-gradient(150deg, rgba(27, 34, 50, 0.72) 0%, rgba(11, 14, 21, 0.92) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
 }
 
 section[id] {

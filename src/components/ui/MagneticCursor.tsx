@@ -31,8 +31,8 @@ export function MagneticCursor() {
     };
 
     const tick = () => {
-      cx += (tx - cx) * 0.24;
-      cy += (ty - cy) * 0.24;
+      cx += (tx - cx) * 0.22;
+      cy += (ty - cy) * 0.22;
       if (cursorRef.current) {
         cursorRef.current.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
       }
@@ -58,10 +58,10 @@ export function MagneticCursor() {
       aria-hidden="true"
     >
       <div
-        className={`rounded-full transition-all duration-300 ease-lando ${
+        className={`rounded-full transition-all duration-300 ease-expo ${
           hovered
-            ? '-ml-5 -mt-5 h-10 w-10 border-2 border-lime bg-lime/25 scale-110'
-            : '-ml-1.5 -mt-1.5 h-3 w-3 bg-ink ring-2 ring-lime'
+            ? '-ml-6 -mt-6 h-12 w-12 border-2 border-signal bg-signal/15 scale-110'
+            : '-ml-1.5 -mt-1.5 h-3 w-3 bg-signal shadow-[0_0_12px_rgba(255,77,0,0.7)]'
         }`}
       />
     </div>

@@ -1,29 +1,29 @@
 import type { Metadata } from 'next';
 import {
-  Archivo,
-  Playfair_Display,
-  Plus_Jakarta_Sans,
+  Syne,
+  Instrument_Serif,
+  Space_Grotesk,
   JetBrains_Mono,
 } from 'next/font/google';
 import './globals.css';
 
-const archivo = Archivo({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['600', '700', '800', '900'],
+const syne = Syne({
+  subsets: ['latin'],
+  weight: ['600', '700', '800'],
   variable: '--font-display',
   display: 'swap',
 });
 
-const playfair = Playfair_Display({
-  subsets: ['latin', 'latin-ext'],
-  weight: ['400', '500', '600', '700'],
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
   style: ['normal', 'italic'],
   variable: '--font-serif',
   display: 'swap',
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
-  subsets: ['latin', 'latin-ext'],
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   variable: '--font-sans',
   display: 'swap',
@@ -37,13 +37,13 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Hugo Thibault — Official Website | Motorsport & Data Engineering',
+  title: 'HUGO THIBAULT // Motorsport Telemetry & Data Engineering',
   description:
-    'Hugo Thibault — Motorsport Telemetry & CX Cockpit Data Engineer at Orange. 24h Daytona Winner, Formula 4 & GT3 Sim-to-Real.',
+    'Hugo Thibault — Computer Engineering, CX Cockpit Analytics at Orange Spain, 24h of Daytona Winner, Formula 4 & GT3 Sim-to-Real.',
   openGraph: {
-    title: 'Hugo Thibault — On Track & Off Track',
+    title: 'HUGO THIBAULT // HT°24 — Telemetry & Data Systems',
     description:
-      'Interactive 3D Motorsport Telemetry & Data Engineering Experience (ES / EN / FR).',
+      'Original 3D Interactive Motorsport Telemetry & Real-Time Data Engineering Portfolio (ES / EN / FR).',
     type: 'website',
   },
 };
@@ -56,10 +56,10 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${archivo.variable} ${playfair.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      className={`${syne.variable} ${instrumentSerif.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="bg-cream font-sans text-ink antialiased selection:bg-lime selection:text-ink">
+      <body className="bg-glacier font-sans text-graphite antialiased selection:bg-signal selection:text-glacier">
         {children}
       </body>
     </html>

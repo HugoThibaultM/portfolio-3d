@@ -2,18 +2,19 @@
 
 import { useEffect, useState } from 'react';
 import { usePitWallStore } from '@/store/usePitWallStore';
-import { HTMonogram } from '@/components/ui/TopographicLines';
+import { HT24Mark } from '@/components/ui/AeroVisuals';
 
 /**
- * Exact replica of landonorris.com full-screen #D2FF00 Lime Preloader:
- * Centered pulsing slanted emblem + bottom-center condensed "LOAD THIBAULT" + elliptical curtain wipe.
+ * Original Hugo Thibault Dual-Shutter Wind-Tunnel Preloader:
+ * Two midnight-carbon blast doors with a live Signal Orange telemetry seam
+ * that split vertically open upon 100% calibration.
  */
 export function PitWallIgnition() {
   const bootComplete = usePitWallStore((s) => s.bootComplete);
   const setBootComplete = usePitWallStore((s) => s.setBootComplete);
 
   const [progress, setProgress] = useState(0);
-  const [wiping, setWiping] = useState(false);
+  const [opening, setOpening] = useState(false);
 
   useEffect(() => {
     if (bootComplete) return;
@@ -37,7 +38,7 @@ export function PitWallIgnition() {
       if (t < 1) {
         rafId = requestAnimationFrame(tick);
       } else {
-        setWiping(true);
+        setOpening(true);
         window.setTimeout(() => setBootComplete(true), 680);
       }
     };
@@ -50,30 +51,59 @@ export function PitWallIgnition() {
 
   return (
     <div
-      className="fixed inset-0 z-[140] flex flex-col items-center justify-between bg-lime px-6 py-8 text-ink transition-all duration-700 ease-lando"
-      style={{
-        clipPath: wiping
-          ? 'ellipse(120% 0% at 50% 0%)'
-          : 'ellipse(140% 140% at 50% 50%)',
-      }}
+      className="pointer-events-none fixed inset-0 z-[140] overflow-hidden"
       role="status"
       aria-live="polite"
     >
-      <div className="h-6" />
+      {/* Top Blast Door */}
+      <div
+        className={`absolute inset-x-0 top-0 flex h-1/2 flex-col justify-between bg-midnight px-6 pt-8 pb-6 text-glacier transition-transform duration-700 ease-expo sm:px-12 ${
+          opening ? '-translate-y-full' : 'translate-y-0'
+        }`}
+      >
+        <div className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-glacier/60">
+          <HT24Mark className="text-glacier" />
+          <span>MADRID // 40.4168° N</span>
+        </div>
 
-      {/* Center Pulsing Slanted HT Mark */}
-      <div className="animate-pulse">
-        <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-ink text-lime">
-          <HTMonogram className="h-8 w-8" />
+        <div className="flex items-end justify-between">
+          <span className="font-serif text-2xl italic text-arctic sm:text-3xl">
+            Telemetry &amp; Data Systems
+          </span>
+          <span className="font-display text-6xl font-extrabold leading-none tracking-tight tabular-telemetry sm:text-8xl">
+            {String(progress).padStart(3, '0')}
+            <span className="text-signal">%</span>
+          </span>
         </div>
       </div>
 
-      {/* Bottom-Center Condensed "LOAD THIBAULT" */}
-      <div className="flex flex-col items-center gap-1 font-display text-xs font-extrabold uppercase tracking-[0.18em] text-ink">
-        <span>LOAD THIBAULT</span>
-        <span className="font-mono text-[10px] opacity-65 tabular-telemetry">
-          {String(progress).padStart(3, '0')}%
-        </span>
+      {/* Center Signal Orange Horizon Telemetry Seam */}
+      <div
+        className={`absolute inset-x-0 top-1/2 z-10 h-[2px] -translate-y-1/2 bg-white/10 transition-opacity duration-300 ${
+          opening ? 'opacity-0' : 'opacity-100'
+        }`}
+      >
+        <div
+          className="h-full bg-gradient-to-r from-arctic via-signal to-signal-glow shadow-[0_0_24px_#FF4D00]"
+          style={{ width: `${progress}%` }}
+        />
+      </div>
+
+      {/* Bottom Blast Door */}
+      <div
+        className={`absolute inset-x-0 bottom-0 flex h-1/2 flex-col justify-between bg-midnight px-6 pb-8 pt-6 text-glacier transition-transform duration-700 ease-expo sm:px-12 ${
+          opening ? 'translate-y-full' : 'translate-y-0'
+        }`}
+      >
+        <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.22em] text-glacier/50">
+          <span>60 HZ SYNC · ORANGE CX · 24H DAYTONA</span>
+          <span className="text-signal">WIND-TUNNEL ARMED</span>
+        </div>
+
+        <div className="flex items-center justify-between font-display text-xs font-bold uppercase tracking-[0.22em] text-glacier/80">
+          <span>HUGO THIBAULT</span>
+          <span>ES · EN · FR</span>
+        </div>
       </div>
     </div>
   );

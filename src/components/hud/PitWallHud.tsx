@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Gauge, X } from 'lucide-react';
+import { ArrowUpRight, X, Volume2, VolumeX } from 'lucide-react';
 import { SITE_CONFIG } from '@/config/site';
 import {
   usePitWallStore,
@@ -10,48 +10,57 @@ import {
 } from '@/store/usePitWallStore';
 import { scrollToSector } from '@/components/providers/SmoothScrollProvider';
 import { playTactileClick } from '@/lib/pitWallAudio';
-import {
-  TopographicLines,
-  HTMonogram,
-  HelmetLaurelCrest,
-  WavyLimeLine,
-} from '@/components/ui/TopographicLines';
+import { HT24Mark, LaminarStreamlines } from '@/components/ui/AeroVisuals';
 
 const LOCALES: Locale[] = ['es', 'en', 'fr'];
 
-interface MenuEntry {
-  id: SectorId;
-  label: Record<Locale, string>;
-  cardIndex: number;
-}
-
-const MENU_ENTRIES: MenuEntry[] = [
-  { id: 'hero', label: { es: 'INICIO', en: 'HOME', fr: 'ACCUEIL' }, cardIndex: 0 },
-  { id: 'sim-to-real', label: { es: 'EN PISTA', en: 'ON TRACK', fr: 'EN PISTE' }, cardIndex: 1 },
-  { id: 'experience', label: { es: 'DATA & ORANGE', en: 'OFF TRACK', fr: 'HORS PISTE' }, cardIndex: 2 },
-  { id: 'telemetry', label: { es: 'TELEMETRÍA', en: 'TELEMETRY', fr: 'TÉLÉMÉTRIE' }, cardIndex: 3 },
+const NAV_CHAPTERS: { id: SectorId; code: string; label: Record<Locale, string>; sub: Record<Locale, string> }[] = [
+  {
+    id: 'hero',
+    code: '01',
+    label: { es: 'Inicio', en: 'Overview', fr: 'Accueil' },
+    sub: { es: 'Escultura 3D & Lente Térmica', en: '3D Sculpture & Thermal Lens', fr: 'Sculpture 3D & Lentille Thermique' },
+  },
+  {
+    id: 'about',
+    code: '02',
+    label: { es: 'Trayectoria', en: 'Story', fr: 'Parcours' },
+    sub: { es: 'Del Simulador al Dato Real', en: 'From Simulator to Live Data', fr: 'Du Simulateur à la Donnée' },
+  },
+  {
+    id: 'sim-to-real',
+    code: '03',
+    label: { es: 'Circuitos 3D', en: '3D Circuits', fr: 'Circuits 3D' },
+    sub: { es: 'Jarama · Silverstone · Ivalo · Mónaco', en: 'Jarama · Silverstone · Ivalo · Monaco', fr: 'Jarama · Silverstone · Ivalo · Monaco' },
+  },
+  {
+    id: 'telemetry',
+    code: '04',
+    label: { es: 'Telemetría & CX', en: 'Telemetry & CX', fr: 'Télémétrie & CX' },
+    sub: { es: '60 Hz MoTeC · Orange España', en: '60 Hz MoTeC · Orange Spain', fr: '60 Hz MoTeC · Orange Espagne' },
+  },
+  {
+    id: 'achievements',
+    code: '05',
+    label: { es: 'Palmarés', en: 'Honours', fr: 'Palmarès' },
+    sub: { es: '24h Daytona · Spa · F4 · F1 Esports', en: '24h Daytona · Spa · F4 · F1 Esports', fr: '24h Daytona · Spa · F4 · F1 Esports' },
+  },
+  {
+    id: 'contact',
+    code: '06',
+    label: { es: 'Contacto', en: 'Contact', fr: 'Contact' },
+    sub: { es: 'Madrid & Internacional', en: 'Madrid & International', fr: 'Madrid & International' },
+  },
 ];
-
-const CTA_LABEL: Record<Locale, string> = {
-  es: 'TELEMETRÍA',
-  en: 'TELEMETRY',
-  fr: 'TÉLÉMÉTRIE',
-};
-
-const ENQUIRIES_LABEL: Record<Locale, string> = {
-  es: 'CONTACTO DIRECTO & PROPUESTAS',
-  en: 'BUSINESS & ENGINEERING ENQUIRIES',
-  fr: 'CONTACT & OPPORTUNITÉS',
-};
 
 export function PitWallHud() {
   const locale = usePitWallStore((s) => s.locale);
   const setLocale = usePitWallStore((s) => s.setLocale);
   const navTheme = usePitWallStore((s) => s.navTheme);
   const audioEnabled = usePitWallStore((s) => s.audioEnabled);
+  const toggleAudio = usePitWallStore((s) => s.toggleAudio);
 
   const [menuOpen, setMenuOpen] = useState(false);
-  const [hoveredCard, setHoveredCard] = useState<number>(0);
 
   const isLightText = menuOpen || navTheme === 'light-cream';
 
@@ -63,50 +72,33 @@ export function PitWallHud() {
 
   return (
     <>
-      {/* =====================================================================
-          TOP FIXED BAR — EXACT LANDONORRIS.COM ARCHITECTURE
-          Left: Stacked Serif/Sans Wordmark | Center: Slanted HT | Right: Lime CTA + Square [=]
-      ===================================================================== */}
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-[120] px-5 py-4 sm:px-9 sm:py-5">
-        <div className="mx-auto flex max-w-[1720px] items-center justify-between">
-          {/* Left Stacked Wordmark: HUGO (Classical Serif) / THIBAULT (Heavy Sans) */}
+      {/* FLOATING ARCHITECTURAL SWISS HEADER */}
+      <header className="pointer-events-none fixed inset-x-0 top-0 z-[120] px-4 py-4 sm:px-8 sm:py-5">
+        <div className="mx-auto flex max-w-[1640px] items-center justify-between gap-3">
+          {/* Left: HT°24 + Horizontal Swiss Wordmark */}
           <button
             type="button"
             onClick={() => handleNav('hero')}
-            className={`pointer-events-auto flex flex-col items-start text-left leading-none transition-colors duration-300 ${
-              isLightText ? 'text-cream' : 'text-ink'
+            className={`pointer-events-auto flex items-center gap-3 rounded-full px-3.5 py-2 backdrop-blur-md transition-colors duration-300 ${
+              isLightText
+                ? 'bg-midnight/75 text-glacier ring-1 ring-white/10'
+                : 'bg-glacier/80 text-graphite ring-1 ring-graphite/10'
             }`}
             data-cursor="interactive"
           >
-            <span className="font-serif text-[21px] font-medium tracking-[-0.03em] sm:text-[25px]">
-              HUGO
-            </span>
-            <span className="-mt-1.5 font-display text-[22px] font-black uppercase tracking-[-0.04em] sm:text-[26px]">
-              THIBAULT
+            <HT24Mark />
+            <span className="hidden font-display text-xs font-bold uppercase tracking-[0.14em] sm:inline">
+              Hugo Thibault
             </span>
           </button>
 
-          {/* Center Slanted HT Monogram */}
-          <button
-            type="button"
-            onClick={() => handleNav('hero')}
-            className={`pointer-events-auto hidden transition-colors duration-300 md:block ${
-              isLightText ? 'text-cream' : 'text-ink'
-            }`}
-            aria-label="Hugo Thibault Top"
-            data-cursor="interactive"
-          >
-            <HTMonogram className="h-8 w-8" />
-          </button>
-
-          {/* Right Controls: Subtle ES/EN/FR + Neon-Lime CTA Pill + Square Bordered Hamburger */}
-          <div className="pointer-events-auto flex items-center gap-2.5">
-            {/* Compact ES | EN | FR Switcher */}
+          {/* Right: Compact ES | EN | FR + Audio + Signal Orange MENU Pill */}
+          <div className="pointer-events-auto flex items-center gap-2">
             <div
-              className={`hidden items-center rounded-[10px] border px-1 py-1 font-mono text-[10px] font-semibold transition-colors sm:flex ${
+              className={`hidden items-center rounded-full p-1 font-mono text-[10px] font-semibold backdrop-blur-md transition-colors sm:flex ${
                 isLightText
-                  ? 'border-cream/20 bg-olive/60 text-cream backdrop-blur-md'
-                  : 'border-ink/15 bg-cream/75 text-ink backdrop-blur-md'
+                  ? 'bg-midnight/80 text-glacier ring-1 ring-white/10'
+                  : 'bg-glacier/85 text-graphite ring-1 ring-graphite/12'
               }`}
             >
               {LOCALES.map((loc) => (
@@ -117,9 +109,9 @@ export function PitWallHud() {
                     if (audioEnabled) playTactileClick(1100);
                     setLocale(loc);
                   }}
-                  className={`rounded-[6px] px-2 py-1 uppercase transition-colors ${
+                  className={`rounded-full px-2.5 py-1 uppercase transition-all ${
                     locale === loc
-                      ? 'bg-lime text-ink font-bold'
+                      ? 'bg-signal text-glacier font-bold'
                       : 'opacity-65 hover:opacity-100'
                   }`}
                   data-cursor="interactive"
@@ -129,20 +121,28 @@ export function PitWallHud() {
               ))}
             </div>
 
-            {/* Neon-Lime Rounded-Rect Button (Exact match to Lando's STORE button) */}
             <button
               type="button"
-              onClick={() => handleNav('telemetry')}
-              className="lando-btn inline-flex h-[44px] items-center gap-2 rounded-[10px] bg-lime px-4 font-display text-xs font-extrabold uppercase tracking-[0.04em] text-ink hover:bg-lime-hover"
+              onClick={() => {
+                const next = !audioEnabled;
+                toggleAudio();
+                if (next) playTactileClick(1220, 0.035);
+              }}
+              className={`hidden h-10 w-10 items-center justify-center rounded-full backdrop-blur-md transition-colors sm:flex ${
+                isLightText
+                  ? 'bg-midnight/80 text-glacier ring-1 ring-white/10 hover:text-arctic'
+                  : 'bg-glacier/85 text-graphite ring-1 ring-graphite/12 hover:text-signal'
+              }`}
+              aria-label="Toggle Sound"
               data-cursor="interactive"
             >
-              <Gauge className="h-3.5 w-3.5 shrink-0" />
-              <span className="h-[1.2em] overflow-hidden leading-[1.2]">
-                <span className="lando-btn-label">{CTA_LABEL[locale]}</span>
-              </span>
+              {audioEnabled ? (
+                <Volume2 className="h-4 w-4 text-signal" />
+              ) : (
+                <VolumeX className="h-4 w-4" />
+              )}
             </button>
 
-            {/* Square Rounded-Corner Hamburger Button (Turns Solid #D2FF00 Lime with X when open!) */}
             <button
               type="button"
               onClick={() => {
@@ -150,210 +150,144 @@ export function PitWallHud() {
                 setMenuOpen((v) => !v);
               }}
               aria-expanded={menuOpen}
-              aria-label="Toggle Navigation Menu"
-              className={`flex h-[44px] w-[44px] items-center justify-center rounded-[10px] border transition-all duration-300 ${
+              className={`ht-btn inline-flex h-10 items-center gap-2 rounded-full px-5 font-display text-xs font-extrabold uppercase tracking-[0.14em] transition-all ${
                 menuOpen
-                  ? 'border-lime bg-lime text-ink'
-                  : isLightText
-                    ? 'border-cream/25 bg-cream text-ink hover:border-lime'
-                    : 'border-ink/35 bg-cream/85 text-ink hover:border-ink'
+                  ? 'bg-glacier text-midnight'
+                  : 'bg-signal text-glacier shadow-[0_10px_28px_-8px_rgba(255,77,0,0.6)] hover:bg-signal-light'
               }`}
               data-cursor="interactive"
             >
               {menuOpen ? (
-                <X className="h-4 w-4 stroke-[2.4]" />
+                <>
+                  <span>{locale === 'es' ? 'CERRAR' : locale === 'fr' ? 'FERMER' : 'CLOSE'}</span>
+                  <X className="h-4 w-4" />
+                </>
               ) : (
-                <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none">
-                  <path
-                    d="M 5 8 H 16 M 4 12.5 H 12"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                  />
-                </svg>
+                <span className="h-[1.2em] overflow-hidden leading-[1.2]">
+                  <span className="ht-btn-label">
+                    {locale === 'es' ? 'MENÚ' : 'MENU'}
+                  </span>
+                </span>
               )}
             </button>
           </div>
         </div>
       </header>
 
-      {/* =====================================================================
-          FULL-SCREEN ELLIPTICAL #272922 DEEP-OLIVE MENU OVERLAY
-          Left: 2x2 Olive-Duotone Visual Grid (lights up on link hover)
-          Right: Giant Stacked Links with #D2FF00 Wavy Strike Line + Laurel Crest
-      ===================================================================== */}
+      {/* ORIGINAL DUAL-PANEL ARCHITECTURAL SPLIT DRAWER (Signal Orange + Daytona Midnight) */}
       <div
-        className={`fixed inset-0 z-[110] overflow-y-auto bg-olive px-6 pb-8 pt-24 text-cream transition-[clip-path] duration-700 ease-lando sm:px-12 ${
-          menuOpen ? 'pointer-events-auto' : 'pointer-events-none'
+        className={`fixed inset-0 z-[110] grid grid-cols-1 transition-all duration-700 ease-expo lg:grid-cols-12 ${
+          menuOpen ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
         }`}
-        style={{
-          clipPath: menuOpen
-            ? 'ellipse(150% 130% at 50% 12%)'
-            : 'ellipse(0% 0% at 94% 4%)',
-        }}
         aria-hidden={!menuOpen}
       >
-        <TopographicLines theme="olive" />
+        {/* Left Panel (42%): Signal Orange Brand Identity Column */}
+        <div
+          className={`relative hidden flex-col justify-between overflow-hidden bg-signal p-12 pt-28 text-midnight transition-transform duration-700 ease-expo lg:col-span-5 lg:flex ${
+            menuOpen ? 'translate-y-0' : '-translate-y-full'
+          }`}
+        >
+          <LaminarStreamlines theme="signal" />
 
-        <div className="relative z-10 mx-auto grid min-h-[calc(100vh-8rem)] max-w-[1560px] grid-cols-1 items-center gap-10 lg:grid-cols-12">
-          {/* Left 2x2 Visual Showcase Grid (Desaturated Olive -> Full Vibrant Lime/Color on Hover!) */}
-          <div className="hidden grid-cols-2 gap-4 lg:col-span-6 lg:grid">
-            {[
-              {
-                tag: 'HELMET TWIN // 3D',
-                title: 'TOPOGRAPHIC LIVERY',
-                metric: '60 HZ WEBGL',
-                accent: '#D2FF00',
-              },
-              {
-                tag: '24H DAYTONA // P1',
-                title: 'ENDURANCE WINNER',
-                metric: 'DOUBLE NIGHT STINT',
-                accent: '#D2FF00',
-              },
-              {
-                tag: 'ORANGE ESPAÑA // CX',
-                title: 'EXECUTIVE COCKPIT',
-                metric: 'SQL · PYTHON · DAX',
-                accent: '#A6BD37',
-              },
-              {
-                tag: 'JARAMA & SILVERSTONE',
-                title: 'SIM-TO-REAL F4/GT3',
-                metric: '-0.08S BRAKE DELTA',
-                accent: '#D2FF00',
-              },
-            ].map((card, idx) => {
-              const active = hoveredCard === idx;
-              return (
-                <div
-                  key={card.title}
-                  className={`relative flex aspect-square flex-col justify-between overflow-hidden p-6 transition-all duration-500 ${
-                    active
-                      ? 'bg-olive-deep ring-2 ring-lime scale-[1.02]'
-                      : 'bg-olive-tint/45 opacity-55 grayscale'
-                  }`}
-                >
-                  <TopographicLines theme="olive" />
-                  <div className="relative z-10 flex items-center justify-between font-mono text-[10px] tracking-widest">
-                    <span className={active ? 'text-lime' : 'text-cream/60'}>
-                      {card.tag}
-                    </span>
-                    <span>0{idx + 1}</span>
-                  </div>
+          <div className="relative z-10">
+            <div className="font-mono text-xs font-bold uppercase tracking-[0.22em]">
+              HUGO THIBAULT // HT°24
+            </div>
+            <div className="mt-4 font-display text-5xl font-extrabold leading-[0.95] tracking-tight">
+              MOTORSPORT
+              <br />
+              <span className="font-serif font-normal italic">precision</span>
+              <br />
+              DATA SCALE.
+            </div>
+          </div>
 
-                  {/* Stylized Graphic Emblem per Square */}
-                  <div className="relative z-10 my-auto flex items-center justify-center">
-                    <div
-                      className={`flex h-24 w-24 items-center justify-center rounded-full border-2 transition-transform duration-500 ${
-                        active
-                          ? 'border-lime bg-lime/15 scale-110'
-                          : 'border-cream/20 bg-transparent'
-                      }`}
-                    >
-                      <span
-                        className="font-display text-2xl font-black tracking-tighter"
-                        style={{ color: active ? card.accent : '#F6F7F1' }}
-                      >
-                        HT0{idx + 1}
-                      </span>
+          <div className="relative z-10 space-y-5 border-t border-midnight/20 pt-6">
+            <div className="grid grid-cols-2 gap-4 font-mono text-xs font-semibold">
+              <div>
+                <div className="opacity-65">ROLE</div>
+                <div className="mt-0.5">ORANGE CX ANALYTICS</div>
+              </div>
+              <div>
+                <div className="opacity-65">BASE</div>
+                <div className="mt-0.5">{SITE_CONFIG.location[locale]}</div>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-5 font-display text-sm font-extrabold uppercase">
+              <a
+                href={SITE_CONFIG.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:underline"
+              >
+                GitHub <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <a
+                href={SITE_CONFIG.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:underline"
+              >
+                LinkedIn <ArrowUpRight className="h-4 w-4" />
+              </a>
+              <a href={`mailto:${SITE_CONFIG.email}`} className="hover:underline">
+                Email
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Panel (58%): Daytona Midnight Chapter Navigation */}
+        <div
+          className={`relative flex flex-col justify-center overflow-y-auto bg-midnight px-6 pb-10 pt-24 text-glacier transition-transform duration-700 ease-expo sm:px-14 lg:col-span-7 ${
+            menuOpen ? 'translate-y-0' : 'translate-y-full'
+          }`}
+        >
+          <LaminarStreamlines theme="midnight" />
+
+          {/* Mobile Locale Row */}
+          <div className="relative z-10 mb-8 flex gap-2 sm:hidden">
+            {LOCALES.map((loc) => (
+              <button
+                key={loc}
+                type="button"
+                onClick={() => setLocale(loc)}
+                className={`rounded-full px-3.5 py-1.5 font-mono text-xs uppercase ${
+                  locale === loc ? 'bg-signal text-glacier font-bold' : 'bg-midnight-elevated text-glacier/70'
+                }`}
+              >
+                {loc}
+              </button>
+            ))}
+          </div>
+
+          <nav className="relative z-10 divide-y divide-white/10">
+            {NAV_CHAPTERS.map((ch) => (
+              <button
+                key={ch.id}
+                type="button"
+                onClick={() => handleNav(ch.id)}
+                className="group flex w-full items-center justify-between py-4 text-left transition-all duration-300 hover:pl-4 sm:py-5"
+                data-cursor="interactive"
+              >
+                <div className="flex items-baseline gap-5">
+                  <span className="font-mono text-xs font-bold text-signal">
+                    {ch.code}
+                  </span>
+                  <div>
+                    <div className="font-display text-3xl font-extrabold uppercase tracking-tight text-glacier transition-colors group-hover:text-signal sm:text-5xl">
+                      {ch.label[locale]}
                     </div>
-                  </div>
-
-                  <div className="relative z-10">
-                    <div className="font-display text-lg font-extrabold uppercase text-cream">
-                      {card.title}
-                    </div>
-                    <div className="font-mono text-[10px] tracking-wider text-lime">
-                      {card.metric}
+                    <div className="font-mono text-[11px] text-glacier/50 group-hover:text-arctic">
+                      {ch.sub[locale]}
                     </div>
                   </div>
                 </div>
-              );
-            })}
-          </div>
-
-          {/* Right Column: Giant Centered Uppercase Menu Stack + Wavy Lime Strike */}
-          <div className="flex flex-col items-center justify-between text-center lg:col-span-6">
-            {/* Mobile Locale Selector inside Menu */}
-            <div className="mb-6 flex gap-2 sm:hidden">
-              {LOCALES.map((loc) => (
-                <button
-                  key={loc}
-                  type="button"
-                  onClick={() => setLocale(loc)}
-                  className={`rounded-md px-3 py-1 font-mono text-xs uppercase ${
-                    locale === loc ? 'bg-lime text-ink font-bold' : 'bg-olive-tint text-cream'
-                  }`}
-                >
-                  {loc}
-                </button>
-              ))}
-            </div>
-
-            <nav className="flex flex-col items-center gap-1">
-              {MENU_ENTRIES.map((item) => {
-                const isHovered = hoveredCard === item.cardIndex;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onMouseEnter={() => setHoveredCard(item.cardIndex)}
-                    onClick={() => handleNav(item.id)}
-                    className="group relative px-4 py-1 font-display text-5xl font-extrabold uppercase leading-[0.94] tracking-[-0.03em] text-cream transition-colors hover:text-lime sm:text-7xl"
-                    data-cursor="interactive"
-                  >
-                    <span>{item.label[locale]}</span>
-                    {isHovered && (
-                      <span className="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2">
-                        <WavyLimeLine className="h-5 w-full" />
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </nav>
-
-            {/* Helmet & Laurel Badge */}
-            <div className="mt-10 flex flex-col items-center text-cream/75">
-              <HelmetLaurelCrest className="h-10 w-auto" />
-              <span className="mt-2 font-mono text-[10px] uppercase tracking-[0.2em]">
-                ORANGE CX · 24H DAYTONA WINNER
-              </span>
-            </div>
-
-            {/* Bottom Enquiries & Social Links */}
-            <div className="mt-10 flex flex-col items-center gap-3 font-display text-xs font-bold uppercase tracking-[0.14em]">
-              <button
-                type="button"
-                onClick={() => handleNav('contact')}
-                className="text-cream underline decoration-lime decoration-2 underline-offset-4 hover:text-lime"
-              >
-                {ENQUIRIES_LABEL[locale]}
+                <ArrowUpRight className="h-6 w-6 text-glacier/30 transition-all group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-signal" />
               </button>
-              <div className="flex items-center gap-6 text-[11px] text-cream/70">
-                <a
-                  href={SITE_CONFIG.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-lime"
-                >
-                  GITHUB
-                </a>
-                <a
-                  href={SITE_CONFIG.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-lime"
-                >
-                  LINKEDIN
-                </a>
-                <a href={`mailto:${SITE_CONFIG.email}`} className="hover:text-lime">
-                  EMAIL
-                </a>
-              </div>
-            </div>
-          </div>
+            ))}
+          </nav>
         </div>
       </div>
     </>
